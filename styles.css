@@ -1,16 +1,20 @@
 :root {
-  --paper: hsl(38, 33%, 95%);
-  --paper-elevated: hsl(38, 38%, 97.5%);
-  --paper-deep: hsl(35, 24%, 90%);
-  --ink: hsl(24, 12%, 12%);
-  --ink-muted: hsl(26, 8%, 40%);
-  --ink-subtle: hsl(28, 7%, 56%);
-  --rule: hsla(24, 14%, 18%, 0.12);
-  --rule-strong: hsla(24, 14%, 18%, 0.24);
+  --paper: #fffdf9;
+  --paper-elevated: #ffffff;
+  --paper-deep: #f1f6fa;
+  --ink: hsl(216, 30%, 17%);
+  --ink-muted: hsl(215, 16%, 40%);
+  --ink-subtle: hsl(214, 13%, 55%);
+  --rule: hsla(214, 24%, 22%, 0.1);
+  --rule-strong: hsla(214, 24%, 22%, 0.2);
 
-  --accent-ours: hsl(14, 44%, 46%);
-  --accent-huixin: hsl(5, 30%, 48%);
-  --accent-weijian: hsl(168, 17%, 29%);
+  --accent-ours: hsl(11, 86%, 60%);
+  --accent-ours-soft: hsl(15, 100%, 96%);
+  --accent-huixin: hsl(345, 78%, 60%);
+  --accent-huixin-soft: hsl(348, 100%, 96.5%);
+  --accent-weijian: hsl(201, 82%, 47%);
+  --accent-weijian-soft: hsl(202, 100%, 96%);
+  --accent-sun: hsl(40, 96%, 56%);
 
   --font-serif-en: 'Cormorant Garamond', Georgia, serif;
   --font-serif-cn: 'Noto Serif SC', 'Songti SC', serif;
@@ -38,7 +42,11 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: radial-gradient(circle at 20% 0%, hsl(38, 42%, 97%), var(--paper) 65%);
+  background:
+    radial-gradient(circle at 12% 6%, hsla(198, 95%, 86%, 0.55), transparent 40%),
+    radial-gradient(circle at 88% 12%, hsla(22, 100%, 88%, 0.55), transparent 42%),
+    radial-gradient(circle at 50% 95%, hsla(158, 72%, 88%, 0.35), transparent 45%),
+    var(--paper);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -51,7 +59,7 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 100;
-  opacity: 0.032;
+  opacity: 0.018;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -66,8 +74,8 @@ body {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: hsla(38, 33%, 95%, 0.88);
-  backdrop-filter: blur(12px);
+  background: hsla(40, 100%, 99%, 0.82);
+  backdrop-filter: blur(14px);
 }
 
 .masthead-inner {
@@ -89,16 +97,17 @@ body {
 
 .monogram-letters {
   font-family: var(--font-serif-en);
-  font-size: 1.35rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
 }
 
 .monogram-sub {
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ink-subtle);
+  color: var(--accent-weijian);
+  font-weight: 500;
 }
 
 .site-nav {
@@ -110,8 +119,9 @@ body {
 .site-nav a {
   text-decoration: none;
   color: var(--ink-muted);
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   position: relative;
   padding-block: 0.25rem;
@@ -124,8 +134,9 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1px;
-  background: var(--ink);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-ours);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s var(--ease-editorial);
@@ -145,7 +156,7 @@ body {
 
 .masthead-date {
   justify-self: end;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   letter-spacing: 0.1em;
   color: var(--ink-subtle);
   font-variant-numeric: tabular-nums;
@@ -157,7 +168,7 @@ main {
 }
 
 .hero {
-  padding-block: clamp(4.5rem, 9vw, 7.5rem) clamp(3rem, 6vw, 4.75rem);
+  padding-block: clamp(4.25rem, 8.5vw, 7rem) clamp(2.75rem, 5.5vw, 4.5rem);
 }
 
 .hero-inner {
@@ -166,33 +177,34 @@ main {
 }
 
 .eyebrow {
-  font-size: 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--ink-subtle);
-  margin-bottom: 1.5rem;
+  color: var(--accent-weijian);
+  margin-bottom: 1.35rem;
 }
 
 .hero-title {
   font-family: var(--font-serif-en);
-  font-weight: 400;
-  font-size: clamp(2.9rem, 7vw, 5.4rem);
-  line-height: 1.04;
+  font-weight: 500;
+  font-size: clamp(3rem, 7vw, 5.4rem);
+  line-height: 1.05;
   letter-spacing: 0.02em;
   color: var(--ink);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.6rem;
 }
 
 .hero-title .ampersand {
   font-style: italic;
   color: var(--accent-ours);
-  font-weight: 400;
+  font-weight: 500;
   padding-inline: 0.08em;
 }
 
 .hero-lead {
   font-family: var(--font-serif-cn);
-  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  font-size: clamp(1.02rem, 1.8vw, 1.18rem);
   line-height: 1.9;
   color: var(--ink-muted);
   font-weight: 400;
@@ -203,7 +215,7 @@ main {
   margin-top: 0.35rem;
   font-family: var(--font-serif-en);
   font-style: italic;
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   letter-spacing: 0.02em;
   color: var(--ink-subtle);
 }
@@ -216,7 +228,8 @@ main {
   padding-bottom: 1rem;
   margin-bottom: 2.5rem;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-subtle);
@@ -236,7 +249,7 @@ main {
 .triptych {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(1.5rem, 3vw, 2.25rem);
   align-items: stretch;
 }
 
@@ -247,19 +260,35 @@ main {
   color: inherit;
   background: var(--paper-elevated);
   border: 1px solid var(--rule);
-  padding: 1.4rem 1.4rem 1.8rem;
-  transition: transform 0.5s var(--ease-editorial),
-              border-color 0.4s var(--ease-editorial),
-              box-shadow 0.5s var(--ease-editorial);
-  box-shadow: 0 1px 0 hsla(24, 12%, 12%, 0.03);
+  border-radius: 18px;
+  padding: 1.35rem 1.35rem 1.65rem;
+  transition: transform 0.45s var(--ease-editorial),
+              border-color 0.35s var(--ease-editorial),
+              box-shadow 0.45s var(--ease-editorial),
+              background-color 0.35s ease;
+  box-shadow: 0 12px 32px -22px hsla(212, 38%, 24%, 0.16);
 }
 
 .door-card:hover,
 .door-card:focus-visible {
-  transform: translateY(-6px);
-  border-color: var(--rule-strong);
-  box-shadow: 0 22px 44px -26px hsla(24, 22%, 14%, 0.22);
+  transform: translateY(-8px);
+  box-shadow: 0 28px 54px -26px hsla(212, 42%, 22%, 0.24);
   outline: none;
+}
+
+.door-ours:hover {
+  background: linear-gradient(180deg, #ffffff 65%, var(--accent-ours-soft) 100%);
+  border-color: hsla(11, 86%, 60%, 0.35);
+}
+
+.door-huixin:hover {
+  background: linear-gradient(180deg, #ffffff 65%, var(--accent-huixin-soft) 100%);
+  border-color: hsla(345, 78%, 60%, 0.35);
+}
+
+.door-weijian:hover {
+  background: linear-gradient(180deg, #ffffff 65%, var(--accent-weijian-soft) 100%);
+  border-color: hsla(201, 82%, 47%, 0.35);
 }
 
 .door-meta {
@@ -268,24 +297,38 @@ main {
   align-items: center;
   margin-bottom: 1rem;
   font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-subtle);
 }
 
 .door-index {
   font-family: var(--font-serif-en);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
+  font-weight: 600;
   font-style: italic;
-  color: var(--ink-muted);
+}
+
+.door-ours .door-index {
+  color: var(--accent-ours);
+}
+
+.door-huixin .door-index {
+  color: var(--accent-huixin);
+}
+
+.door-weijian .door-index {
+  color: var(--accent-weijian);
 }
 
 .door-media {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  border-radius: 12px;
   background: var(--paper-deep);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.4rem;
 }
 
 .door-media img {
@@ -293,14 +336,14 @@ main {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.85s var(--ease-editorial), filter 0.6s ease;
-  filter: saturate(0.95) contrast(1.01);
+  transition: transform 0.8s var(--ease-editorial), filter 0.5s ease;
+  filter: brightness(1.02) saturate(1.06);
 }
 
 .door-card:hover .door-media img,
 .door-card:focus-visible .door-media img {
-  transform: scale(1.045);
-  filter: saturate(1.02) contrast(1.03);
+  transform: scale(1.05);
+  filter: brightness(1.04) saturate(1.1);
 }
 
 .door-body {
@@ -311,11 +354,11 @@ main {
 
 .door-title {
   font-family: var(--font-serif-en);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1.85rem;
   letter-spacing: 0.02em;
   line-height: 1.15;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.7rem;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -325,7 +368,7 @@ main {
 .door-title-cn {
   font-family: var(--font-serif-cn);
   font-size: 0.95rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--ink-subtle);
   letter-spacing: 0.12em;
 }
@@ -334,31 +377,32 @@ main {
   font-size: 0.9rem;
   line-height: 1.75;
   color: var(--ink-muted);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.65rem;
   flex: 1;
 }
 
 .door-action {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
   color: var(--ink);
   transition: color 0.3s var(--ease-editorial);
 }
 
-.door-ours:hover .door-action {
+.door-ours .door-action {
   color: var(--accent-ours);
 }
 
-.door-huixin:hover .door-action {
+.door-huixin .door-action {
   color: var(--accent-huixin);
 }
 
-.door-weijian:hover .door-action {
+.door-weijian .door-action {
   color: var(--accent-weijian);
 }
 
@@ -369,41 +413,44 @@ main {
 
 .door-card:hover .door-action .arrow,
 .door-card:focus-visible .door-action .arrow {
-  transform: translateX(5px);
+  transform: translateX(6px);
 }
 
 /* Epilogue */
 .epilogue {
-  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4.5rem, 8vw, 6.5rem);
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(4.5rem, 8vw, 6.25rem);
 }
 
 .epilogue-inner {
-  max-width: 42rem;
+  max-width: 44rem;
   text-align: center;
-  border-top: 1px solid var(--rule);
-  padding-top: clamp(2.5rem, 5vw, 3.75rem);
+  background: hsla(0, 0%, 100%, 0.75);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: clamp(2.25rem, 4.5vw, 3.25rem) clamp(1.5rem, 4vw, 3rem);
 }
 
 .epilogue-quote {
   font-family: var(--font-serif-en);
   font-style: italic;
-  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  font-size: clamp(1.35rem, 2.5vw, 1.78rem);
   line-height: 1.5;
   color: var(--ink);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .epilogue-caption {
   font-family: var(--font-serif-cn);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   letter-spacing: 0.12em;
-  color: var(--ink-subtle);
+  color: var(--accent-ours);
 }
 
 /* Footer */
 .colophon {
   border-top: 1px solid var(--rule);
   padding-block: 1.75rem;
+  background: hsla(0, 0%, 100%, 0.65);
 }
 
 .colophon-inner {
@@ -412,14 +459,15 @@ main {
   align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--ink-subtle);
   letter-spacing: 0.06em;
 }
 
 .colophon-brand {
   font-family: var(--font-serif-en);
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--ink-muted);
   letter-spacing: 0.04em;
 }
@@ -431,12 +479,13 @@ main {
 
 .colophon-links a {
   text-decoration: none;
-  color: var(--ink-subtle);
+  color: var(--ink-muted);
+  font-weight: 500;
   transition: color 0.25s ease;
 }
 
 .colophon-links a:hover {
-  color: var(--ink);
+  color: var(--accent-ours);
 }
 
 /* Subtle Entrance Animation */

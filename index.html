@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huixin &amp; Weijian — 门户</title>
+  <meta name="description" content="Huixin &amp; Weijian 的私人数字空间入口：通往 Ours 共同记忆、Huixin 的个人主页与 Weijian 的个人主页。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="/" class="monogram" id="nav-portal" aria-label="Huixin &amp; Weijian 首页">
+        <span class="monogram-letters">H &amp; W</span>
+        <span class="monogram-sub">Archive</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/ours/" id="nav-ours">Ours</a>
+        <a href="/huixin/" id="nav-huixin">Huixin</a>
+        <a href="/weijian/" id="nav-weijian">Weijian</a>
+      </nav>
+      <div class="masthead-date" id="live-date" aria-label="今日日期"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Est. 2026 &mdash; Digital Anthology</p>
+        <h1 class="hero-title">
+          Huixin <span class="ampersand">&amp;</span> Weijian
+        </h1>
+        <p class="hero-lead">
+          两个各自生长的世界，与一段并肩缓慢流淌的时光。<br />
+          <span class="hero-lead-en">Two distinct worlds, and the quiet horizon we share.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="portals" aria-label="空间入口">
+      <div class="container">
+        <div class="section-rule">
+          <span class="rule-label">Index &mdash; 03 Spaces</span>
+          <span class="rule-note">选择一扇门进入</span>
+        </div>
+
+        <div class="triptych">
+          <a href="/ours/" class="door-card door-ours" id="portal-card-ours">
+            <div class="door-meta">
+              <span class="door-index">01</span>
+              <span class="door-tag">Shared Space</span>
+            </div>
+            <figure class="door-media">
+              <img src="./assets/ours-cover.jpg" alt="阳光洒在两杯手冲咖啡与亚麻手账本上" loading="eager" />
+            </figure>
+            <div class="door-body">
+              <h2 class="door-title">Ours <span class="door-title-cn">我们的</span></h2>
+              <p class="door-desc">
+                相伴天数、共同的旅行与日常胶片、心愿清单，以及留给彼此的慢信。
+              </p>
+              <span class="door-action">进入共同空间 <span class="arrow" aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+
+          <a href="/huixin/" class="door-card door-huixin" id="portal-card-huixin">
+            <div class="door-meta">
+              <span class="door-index">02</span>
+              <span class="door-tag">Personal</span>
+            </div>
+            <figure class="door-media">
+              <img src="./assets/huixin-cover.jpg" alt="陶瓶中的洋牡丹与橄榄枝在午后光影中" loading="eager" />
+            </figure>
+            <div class="door-body">
+              <h2 class="door-title">Huixin <span class="door-title-cn">慧欣</span></h2>
+              <p class="door-desc">
+                关于生活灵感、审美收藏、阅读与随笔的安静一隅。
+              </p>
+              <span class="door-action">前往 Huixin 主页 <span class="arrow" aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+
+          <a href="/weijian/" class="door-card door-weijian" id="portal-card-weijian">
+            <div class="door-meta">
+              <span class="door-index">03</span>
+              <span class="door-tag">Personal</span>
+            </div>
+            <figure class="door-media">
+              <img src="./assets/weijian-cover.jpg" alt="晨光中面朝平静湖面的原木与石材长廊" loading="eager" />
+            </figure>
+            <div class="door-body">
+              <h2 class="door-title">Weijian <span class="door-title-cn">伟健</span></h2>
+              <p class="door-desc">
+                关于项目折腾、技术笔记、器物与思考的个人空间。
+              </p>
+              <span class="door-action">前往 Weijian 主页 <span class="arrow" aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="epilogue">
+      <div class="container epilogue-inner">
+        <blockquote class="epilogue-quote">
+          &ldquo;We keep these pages like pressed leaves between chapters &mdash; simple, unhurried, and ours.&rdquo;
+        </blockquote>
+        <p class="epilogue-caption">把寻常日子折进书页里，慢一点，再慢一点。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container colophon-inner">
+      <p class="colophon-brand">huixin-weijian.github.io</p>
+      <div class="colophon-links">
+        <a href="/ours/">/ours</a>
+        <a href="/huixin/">/huixin</a>
+        <a href="/weijian/">/weijian</a>
+      </div>
+      <p class="colophon-note">Crafted with care &middot; <span id="year-now"></span></p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
